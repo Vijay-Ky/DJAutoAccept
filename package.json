@@ -1,0 +1,303 @@
+{
+  "name": "dj-auto-accept",
+  "displayName": "DJ Auto Accept",
+  "description": "Combined Antigravity Auto Accept extension with CDP Control Panel, IDE Launcher, Ralph Loop autonomous execution, and Telegram remote control.",
+  "version": "1.0.0",
+  "publisher": "dj",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pesoszpesosz/antigravity-auto-accept"
+  },
+  "homepage": "https://github.com/pesoszpesosz/antigravity-auto-accept#readme",
+  "bugs": {
+    "url": "https://github.com/pesoszpesosz/antigravity-auto-accept/issues"
+  },
+  "categories": [
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "antigravity",
+    "cursor",
+    "vscode",
+    "ai",
+    "auto-accept",
+    "copilot",
+    "agent",
+    "approval",
+    "approvals",
+    "prompt",
+    "terminal",
+    "automation",
+    "cdp",
+    "devtools"
+  ],
+  "scripts": {
+    "compile": "esbuild extension.js --bundle --outfile=dist/extension.js --external:vscode --platform=node --format=cjs",
+    "vscode:prepublish": "npm run compile",
+    "package": "npx vsce package",
+    "build:vsix": "npm run compile && npm run package",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "auto-accept-free.toggle",
+        "title": "Antigravity Auto Accept: Toggle ON/OFF"
+      },
+      {
+        "command": "auto-accept-free.toggleBackground",
+        "title": "Antigravity Auto Accept: Toggle Background Mode"
+      },
+      {
+        "command": "auto-accept-free.setupCDP",
+        "title": "Antigravity Auto Accept: Save IDE Launcher"
+      },
+      {
+        "command": "auto-accept-free.openControlPanel",
+        "title": "Antigravity Auto Accept: Open Control Panel"
+      },
+      {
+        "command": "auto-accept-free.copyDiagnostics",
+        "title": "Antigravity Auto Accept: Copy Diagnostics"
+      },
+      {
+        "command": "auto-accept-free.copySupportBundle",
+        "title": "Antigravity Auto Accept: Copy Full Support Bundle"
+      },
+      {
+        "command": "auto-accept-free.openOutputLog",
+        "title": "Antigravity Auto Accept: Open Output Log"
+      },
+      {
+        "command": "auto-accept-free.copyLauncherSteps",
+        "title": "Antigravity Auto Accept: Copy Launcher Steps"
+      },
+      {
+        "command": "auto-accept-free.copyManualLaunchCommand",
+        "title": "Antigravity Auto Accept: Copy Manual Launch Command"
+      },
+      {
+        "command": "autoAntigravity.startRalphLoop",
+        "title": "%cmd.startRalphLoop%"
+      },
+      {
+        "command": "autoAntigravity.stopRalphLoop",
+        "title": "%cmd.stopRalphLoop%"
+      },
+      {
+        "command": "autoAntigravity.selectTaskFile",
+        "title": "%cmd.selectTaskFile%"
+      },
+      {
+        "command": "autoAntigravity.pushNow",
+        "title": "%cmd.pushNow%"
+      },
+      {
+        "command": "autoAntigravity.connectTelegram",
+        "title": "%cmd.connectTelegram%"
+      },
+      {
+        "command": "autoAntigravity.disconnectTelegram",
+        "title": "%cmd.disconnectTelegram%"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity Auto Accept",
+      "properties": {
+        "autoAcceptFree.cdpPort": {
+          "type": "number",
+          "default": 9000,
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "CDP port expected by Auto Accept and used when generating launcher files"
+        },
+        "autoAcceptFree.pauseOnCdpMismatch": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a warning and pause action flow when configured CDP port is not active"
+        },
+        "autoAcceptFree.antigravityExecutablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional absolute path to the Antigravity executable or app bundle when it is not installed in a default location"
+        },
+        "autoAcceptFree.cursorExecutablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional absolute path to the Cursor executable or app bundle when it is not installed in a default location"
+        },
+        "autoAcceptFree.pollInterval": {
+          "type": "number",
+          "default": 500,
+          "description": "Polling interval in milliseconds (lower is faster)"
+        },
+        "autoAcceptFree.bannedCommands": {
+          "type": "array",
+          "default": [
+            "rm -rf /",
+            "rm -rf ~",
+            "rm -rf *",
+            "format c:",
+            "del /f /s /q",
+            "rmdir /s /q",
+            ":(){:|:&};:",
+            "dd if=",
+            "mkfs.",
+            "> /dev/sda",
+            "chmod -R 777 /"
+          ],
+          "description": "Dangerous command patterns blocked automatically"
+        },
+        "autoAntigravity.ralphLoop.maxIterations": {
+          "type": "number",
+          "default": 50,
+          "description": "%cfg.maxIterations%"
+        },
+        "autoAntigravity.ralphLoop.taskFile": {
+          "type": "string",
+          "default": "PRD.md",
+          "description": "%cfg.taskFile%"
+        },
+        "autoAntigravity.ralphLoop.progressFile": {
+          "type": "string",
+          "default": "progress.txt",
+          "description": "%cfg.progressFile%"
+        },
+        "autoAntigravity.ralphLoop.autoCommit": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.autoCommit%"
+        },
+        "autoAntigravity.ralphLoop.autoDeleteBranch": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.autoDeleteBranch%"
+        },
+        "autoAntigravity.ralphLoop.autoPush": {
+          "type": "boolean",
+          "default": false,
+          "description": "%cfg.autoPush%"
+        },
+        "autoAntigravity.ralphLoop.iterationDelayMs": {
+          "type": "number",
+          "default": 1500,
+          "description": "%cfg.iterationDelayMs%"
+        },
+        "autoAntigravity.ralphLoop.allowPrdModification": {
+          "type": "boolean",
+          "default": false,
+          "description": "%cfg.allowPrdModification%"
+        },
+        "autoAntigravity.ralphLoop.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.autoStart%"
+        },
+        "autoAntigravity.ralphLoop.enableParallel": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.enableParallel%"
+        },
+        "autoAntigravity.ralphLoop.maxParallelTasks": {
+          "type": "number",
+          "default": 3,
+          "minimum": 2,
+          "maximum": 8,
+          "description": "%cfg.maxParallelTasks%"
+        },
+        "autoAntigravity.ralphLoop.sparseCheckoutPaths": {
+          "type": "array",
+          "scope": "resource",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "%cfg.sparseCheckoutPaths%"
+        },
+        "autoAntigravity.telemetry.pollInterval": {
+          "type": "number",
+          "default": 90,
+          "minimum": 30,
+          "maximum": 600,
+          "description": "%cfg.telemetryPoll%"
+        },
+        "autoAntigravity.telegram.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "%cfg.telegramEnabled%"
+        },
+        "autoAntigravity.ralphLoop.enableCodeReview": {
+          "type": "boolean",
+          "default": false,
+          "description": "%cfg.enableCodeReview%"
+        },
+        "autoAntigravity.codeReview.model": {
+          "type": "string",
+          "default": "flash",
+          "enum": [
+            "flash",
+            "gemini pro",
+            "gemini pro high",
+            "opus",
+            "sonnet",
+            "gpt"
+          ],
+          "enumDescriptions": [
+            "Gemini Flash",
+            "Gemini Pro",
+            "Gemini Pro (High)",
+            "Claude Opus",
+            "Claude Sonnet",
+            "GPT"
+          ],
+          "description": "%cfg.codeReviewModel%"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "autoAntigravity",
+          "title": "AutoAntigravity",
+          "icon": "images/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "autoAntigravity": [
+        {
+          "type": "webview",
+          "id": "autoAntigravity.ralphSidebar",
+          "name": "%view.ralphLoop%"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "ws": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "esbuild": "^0.19.0",
+    "jsdom": "^25.0.1",
+    "playwright": "^1.58.2",
+    "vitest": "^2.1.8",
+    "vsce": "^2.15.0"
+  }
+}
